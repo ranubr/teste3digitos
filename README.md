@@ -4,7 +4,7 @@ Aplicação web para apoiar atividades de reabilitação auditiva infantil com o
 
 ## Sobre
 
-Este projeto reúne uma interface web, gamificação de acompanhamento de 4 semanas ("A tua quinta") e ficheiros de áudio normalizados para a realização de treino auditivo em ruído. A aplicação é construída com HTML, CSS e JavaScript puros, sem dependências externas, funcionando tanto online como offline.
+Este projeto reúne uma interface web, gamificação de acompanhamento de 4 semanas e ficheiros de áudio normalizados para a realização de treino auditivo em ruído. A aplicação é construída com HTML, CSS e JavaScript puros, sem dependências externas, funcionando tanto online como offline.
 
 ## Como executar
 
