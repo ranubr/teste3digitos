@@ -927,9 +927,507 @@ button:disabled {
   letter-spacing: -0.01em;
 }
 
+/* Exercise completion green star */
+.exercise-card {
+  position: relative;
+}
+.exercise-star {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(46, 139, 103, 0.22);
+  border: 1.5px solid #b7e2cf;
+  animation: starPop 0.35s ease;
+}
+@keyframes starPop {
+  0% { transform: scale(0.3) rotate(-25deg); opacity: 0; }
+  70% { transform: scale(1.15) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Farm fence widget (bottom-left on menu view, always outside the white card) */
+.farm-widget {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 340px;
+  height: 290px;
+  background: #eef7ef;
+  border: 2px solid #b7d7ba;
+  border-radius: 18px;
+  padding: 14px 14px 14px;
+  box-shadow: 0 10px 26px rgba(34, 48, 45, 0.12);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.farm-widget.visible {
+  display: flex;
+}
+@media (min-width: 960px) and (max-width: 1679px) {
+  body.farm-visible .app {
+    margin-left: 376px;
+    margin-right: 16px;
+  }
+}
+.farm-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.farm-day-badge {
+  background: #ffffff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #cce2ce;
+  font-size: 0.76rem;
+  color: var(--text);
+}
+.farm-scene {
+  position: relative;
+  height: 184px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #c6e6f5 0%, #ddf1fa 28%, #c7e7c5 38%, #a6d6a6 100%);
+  overflow: hidden;
+  border: 1px solid #b7d7ba;
+}
+.farm-fence-back-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.farm-fence-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.farm-animals-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.farm-animal {
+  position: absolute;
+  bottom: 32px;
+  width: 64px;
+  height: 64px;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 5px 3px rgba(34, 48, 45, 0.22));
+  transition: transform 0.3s ease;
+}
+.farm-animal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.farm-animal.hop,
+.farm-animal.hop-slow,
+.farm-animal.hop-fast,
+.farm-animal.sad {
+  animation: none;
+}
+.farm-animal.sad {
+  filter: saturate(0.6);
+}
+.farm-animal.sleep {
+  animation: animalBreath 2.8s ease-in-out infinite;
+  filter: saturate(0.85);
+}
+@keyframes animalBreath {
+  0%, 100% { transform: translateY(4px) scaleY(0.95); }
+  50% { transform: translateY(2px) scaleY(1); }
+}
+.animals-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-height: 92px;
+  margin: 10px 0 14px;
+}
+.animals-row svg {
+  width: 78px;
+  height: 78px;
+}
+@keyframes animalHop {
+  0%, 100% { transform: translate(0, 0); }
+  12% { transform: translate(8px, -11px); }
+  24% { transform: translate(16px, 0); }
+  36% { transform: translate(22px, -8px); }
+  48% { transform: translate(12px, 0); }
+  62% { transform: translate(2px, -10px); }
+  76% { transform: translate(-6px, 0); }
+  88% { transform: translate(-2px, -6px); }
+}
+.farm-status-text {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Gamification Modals & Confetti */
+.gami-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(34, 48, 45, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.gami-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(34, 48, 45, 0.22);
+  border: 2px solid var(--primary-soft);
+  animation: countPop 0.35s ease;
+}
+.gami-modal h2 {
+  margin: 10px 0 8px;
+  font-size: 1.55rem;
+  color: var(--text);
+}
+.gami-modal p {
+  margin: 0 0 16px;
+  font-size: 0.96rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.gift-btn {
+  background: transparent;
+  padding: 8px;
+  border-radius: 20px;
+  transition: transform 0.15s ease;
+}
+.gift-btn:hover {
+  transform: scale(1.06);
+}
+.gift-label {
+  display: inline-block;
+  margin-top: 6px;
+  background: #e86f51;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+.animal-reveal-box {
+  width: 120px;
+  height: 120px;
+  margin: 6px auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-soft);
+  border-radius: 50%;
+  border: 3px solid var(--primary-soft);
+  animation: starPop 0.45s ease;
+}
+.animal-reveal-box svg {
+  width: 88px;
+  height: 88px;
+}
+.food-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 26px;
+  border-radius: 18px;
+  background: #fff7e6;
+  border: 2.5px solid #f2b749;
+  color: #8a5a00;
+  font-weight: 800;
+  font-size: 1rem;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.food-btn:hover {
+  transform: scale(1.05);
+  background: #ffefd0;
+}
+.final-farm-box {
+  background: linear-gradient(180deg, #dcf0e4 0%, #c8e6c9 65%, #a5d6a7 100%);
+  border: 2px solid #b7d7ba;
+  border-radius: 18px;
+  padding: 14px 10px 8px;
+  margin: 12px 0 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+}
+.final-farm-box .farm-animal {
+  position: static;
+  width: 62px;
+  height: 62px;
+}
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1300;
+}
+
+/* Results Accordion List */
+.results-days-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.day-accordion {
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.day-accordion-header {
+  width: 100%;
+  background: transparent;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text);
+  border-radius: 0;
+}
+.day-accordion-header:hover {
+  background: var(--primary-soft);
+}
+.day-accordion-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.day-accordion-body {
+  padding: 10px 14px 14px;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.day-accordion-body.collapsed {
+  display: none;
+}
+.day-ex-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.day-ex-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.day-ex-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.results-detail-title {
+  margin: 4px 0 10px;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+/* Dev farm test controls */
+.dev-farm-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f5f7f6;
+  border: 1px dashed #9fb5af;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.dev-farm-btn {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+}
+.dev-farm-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.dev-dropdown {
+  position: relative;
+}
+.dev-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  user-select: none;
+}
+.dev-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+.dev-dropdown summary:hover,
+.dev-dropdown[open] summary {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.dev-dropdown-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  min-width: 164px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(34, 48, 45, 0.14);
+  z-index: 60;
+}
+.dev-dropdown-menu .dev-farm-btn {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 959px) {
+  .farm-widget {
+    position: static;
+    width: 100%;
+    max-width: 340px;
+    margin: 18px auto 0;
+  }
+}
+
   </style>
 </head>
 <body>
+  <canvas id="confetti-canvas" class="hidden" aria-hidden="true"></canvas>
+
+  <!-- Pop-up Presente / Novo Animal -->
+  <div id="gift-overlay" class="gami-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+    <div class="gami-modal">
+      <div id="gift-closed-state">
+        <div class="step-label" id="gift-week-badge">Semana 1</div>
+        <h2 id="gift-title">Tens um presente!</h2>
+        <p>Carrega no presente para veres o que ganhaste!</p>
+        <button id="btn-open-gift" class="gift-btn" type="button" aria-label="Abrir presente">
+          <svg width="118" height="118" viewBox="0 0 120 120" aria-hidden="true">
+            <rect x="20" y="48" width="80" height="58" rx="10" fill="#e86f51" />
+            <rect x="14" y="34" width="92" height="20" rx="8" fill="#f4a261" />
+            <rect x="52" y="34" width="16" height="72" fill="#ffe066" />
+            <path d="M60 34 C46 14 26 22 40 34" fill="#ffe066" stroke="#f4a261" stroke-width="3" />
+            <path d="M60 34 C74 14 94 22 80 34" fill="#ffe066" stroke="#f4a261" stroke-width="3" />
+          </svg>
+          <br />
+          <span class="gift-label">Abre-me!</span>
+        </button>
+      </div>
+      <div id="gift-open-state" class="hidden">
+        <div class="step-label" id="gift-open-badge">Novo amigo!</div>
+        <div id="gift-animal-reveal" class="animal-reveal-box"></div>
+        <h2 id="gift-animal-title">Ganhaste uma ovelha!</h2>
+        <p id="gift-animal-desc">
+          Completa todos os <strong>6 exercícios</strong> de hoje para lhe dares de comer e deixá-la feliz!
+          Todas as semanas, no primeiro dia, vais ganhar um animal novo para a tua quinta.
+        </p>
+        <button id="btn-gift-continue" class="btn-primary btn-large" type="button">Continuar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Diário (Feliz / Triste) -->
+  <div id="daily-status-overlay" class="gami-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="daily-status-title">
+    <div class="gami-modal">
+      <div class="step-label" id="daily-status-badge">Novo dia!</div>
+      <div id="daily-status-animals" class="animals-row"></div>
+      <h2 id="daily-status-title">Bom dia!</h2>
+      <p id="daily-status-desc"></p>
+      <button id="btn-daily-status-continue" class="btn-primary btn-large" type="button">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Comida -->
+  <div id="food-overlay" class="gami-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="food-title">
+    <div class="gami-modal">
+      <div class="step-label" id="food-badge">Muito bem!</div>
+      <h2 id="food-title">Completaste os 6 exercícios!</h2>
+      <p id="food-desc">Carrega na comida para dares de comer ao teu animal e ele ficar feliz.</p>
+      <div id="food-animal-preview" class="animals-row"></div>
+      <button id="btn-feed-animal" class="food-btn" type="button">
+        <svg width="52" height="52" viewBox="0 0 60 60" aria-hidden="true">
+          <ellipse cx="30" cy="36" rx="22" ry="14" fill="#8b5a2b" />
+          <ellipse cx="30" cy="32" rx="18" ry="10" fill="#7cb342" />
+          <circle cx="24" cy="30" r="4" fill="#9ccc65" />
+          <circle cx="35" cy="32" r="4" fill="#9ccc65" />
+          <circle cx="30" cy="26" r="4" fill="#aed581" />
+        </svg>
+        <span id="food-btn-label">Dar de comer!</span>
+      </button>
+      <button id="btn-food-continue" class="btn-primary btn-large hidden" type="button">Continuar →</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Final (4 semanas) -->
+  <div id="final-overlay" class="gami-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="final-title">
+    <div class="gami-modal">
+      <div class="step-label">4 Semanas Completas!</div>
+      <h2 id="final-title">Parabéns! Terminaste este teste!</h2>
+      <p>A tua quinta está completa e os 4 animais estão super felizes por treinarem contigo todos os dias!</p>
+      <div id="final-farm-animals" class="final-farm-box"></div>
+      <button id="btn-final-close" class="btn-primary btn-large" type="button">Continuar →</button>
+    </div>
+  </div>
+
   <div id="countdown-overlay" class="countdown-overlay hidden" aria-live="assertive">
     <div class="countdown-wrap">
       <div class="countdown-label">Prepara-te!</div>
@@ -1027,7 +1525,7 @@ button:disabled {
           <div class="step-label">Passo 3 de 3</div>
           <h2>Tudo pronto para começar</h2>
           <p class="subtitle">
-            Vê como funciona o teste em 3 passos simples:
+            Vê como funciona o teste em 4 passos simples:
           </p>
 
           <div class="summary-list">
@@ -1048,8 +1546,15 @@ button:disabled {
             <div class="summary-item">
               <span class="summary-num">3</span>
               <div>
-                <strong>6 exercícios por dia (~30 min)</strong>
+                <strong>6 exercícios por dia (mais ou menos 30 min)</strong>
                 <p>Não te esqueças de fazer pausas!</p>
+              </div>
+            </div>
+            <div class="summary-item">
+              <span class="summary-num">4</span>
+              <div>
+                <strong>Cuida da tua quinta!</strong>
+                <p>Sempre que completas os 6 exercícios do dia, alimentas os teus animais e eles ficam felizes. Todas as semanas vais ganhar um novo amigo!</p>
               </div>
             </div>
           </div>
@@ -1068,17 +1573,17 @@ button:disabled {
     <main id="view-menu" class="view">
       <section class="card">
         <div class="card-header center-text">
-          <h2>Escolha um exercício</h2>
+          <h2>Escolhe um exercício</h2>
           <p class="subtitle">
-            Cada exercício tem <strong>25 sequências</strong> de 3 números (~5 minutos).
+            Cada exercício tem <strong>25 jogos</strong> com 3 números (mais ou menos 5 minutos).
           </p>
         </div>
 
         <div class="practice-card">
           <div>
-            <span class="voice-badge">Sem ruído · 1 sequência</span>
+            <span class="voice-badge">Sem ruído · 1 vez</span>
             <h3>Exercício Teste</h3>
-            <p class="exercise-meta">Verifique se consegue ouvir bem os números antes de começar os 6 exercícios.</p>
+            <p class="exercise-meta">Vê se consegues ouvir bem os números antes de começares os 6 exercícios.</p>
           </div>
           <button id="btn-start-practice" class="btn-secondary btn-large" type="button">
             Começar Exercício Teste
@@ -1086,6 +1591,39 @@ button:disabled {
         </div>
 
         <div id="exercise-grid" class="exercise-grid"></div>
+
+        <div class="dev-wrap">
+          <div class="tooltip-wrap">
+            <button id="btn-dev-farm-toggle" class="btn-ghost dev-btn" type="button">
+              <span id="dev-farm-indicator"></span>Modo Teste
+            </button>
+            <div class="custom-tooltip" role="tooltip">
+              Permite simular dias, semanas e recompensas da quinta para testar a aplicação.
+            </div>
+          </div>
+          <div id="dev-farm-panel" class="dev-panel hidden" aria-label="Simulador da quinta (Modo Teste)">
+            <span class="dev-title">Modo Teste ativo</span>
+            <details class="dev-dropdown">
+              <summary>+1 Dia ▾</summary>
+              <div class="dev-dropdown-menu">
+                <button id="btn-sim-next-day" class="dev-farm-btn" type="button">Exercícios não feitos</button>
+                <button id="btn-sim-next-day-happy" class="dev-farm-btn" type="button">Exercícios feitos</button>
+              </div>
+            </details>
+            <details class="dev-dropdown">
+              <summary>+1 Semana ▾</summary>
+              <div class="dev-dropdown-menu">
+                <button id="btn-sim-next-week" class="dev-farm-btn" type="button">Exercícios não feitos</button>
+                <button id="btn-sim-next-week-happy" class="dev-farm-btn" type="button">Exercícios feitos</button>
+              </div>
+            </details>
+            <button id="btn-sim-complete-all" class="dev-farm-btn" type="button">Completar 6 exercícios</button>
+            <button id="btn-sim-gift" class="dev-farm-btn" type="button">Ver Presente</button>
+            <button id="btn-sim-feed" class="dev-farm-btn" type="button">Ver Comida</button>
+            <button id="btn-sim-final" class="dev-farm-btn" type="button">Ver Final (4 sem.)</button>
+            <button id="btn-sim-clear-storage" class="dev-farm-btn" type="button">Limpar localStorage</button>
+          </div>
+        </div>
 
         <div class="card-footer split-footer">
           <button id="btn-back-setup" class="btn-ghost" type="button">Voltar à Preparação</button>
@@ -1115,7 +1653,7 @@ button:disabled {
         </div>
 
         <div class="training-meta-row">
-          <span id="trial-counter" class="meta-text">Sequência 1 de 25</span>
+          <span id="trial-counter" class="meta-text">Vez 1 de 25</span>
           <span id="audio-status" class="meta-text">A preparar…</span>
         </div>
 
@@ -1195,19 +1733,22 @@ button:disabled {
         <div class="card-header split-header">
           <div>
             <h2 id="results-title">Resultados do Treino</h2>
-            <p class="subtitle">Evolução da relação Sinal/Ruído (S/R) ao longo das 25 sequências.</p>
+            <p class="subtitle">Os teus resultados organizados por dia. Carrega num dia para abrir ou fechar.</p>
           </div>
           <div class="row-actions">
-            <select id="results-select" class="select-input" aria-label="Escolher exercício"></select>
-            <button id="btn-clear-history" class="btn-ghost" type="button">Limpar histórico</button>
+            <select id="results-select" class="select-input hidden" aria-label="Escolher exercício"></select>
+            <button id="btn-clear-history" class="btn-ghost" type="button">Limpar resultados</button>
           </div>
         </div>
 
         <div id="results-empty" class="empty-state hidden">
-          Ainda não existem exercícios concluídos. Comece um exercício para ver os resultados e gráficos.
+          Ainda não acabaste nenhum exercício. Escolhe um para veres aqui os teus resultados!
         </div>
 
-        <div id="results-content">
+        <div id="results-days-list" class="results-days-list"></div>
+
+        <div id="results-content" class="hidden">
+          <h3 id="results-detail-title" class="results-detail-title"></h3>
           <div class="stats-grid">
             <div class="stat-box">
               <span class="stat-label">Respostas corretas</span>
@@ -1247,17 +1788,17 @@ button:disabled {
     <main id="view-practice-confirm" class="view">
       <section class="card wizard-card">
         <div class="step-label">Exercício Teste concluído</div>
-        <h2>Conseguiu ouvir bem os números?</h2>
+        <h2>Conseguiste ouvir bem os números?</h2>
         <p class="subtitle">
-          Se o volume e a voz estiverem confortáveis, avance para os 6 exercícios.
-          Caso contrário, voltamos à calibração para ajustar o volume.
+          Se o som estiver bom, continua para os 6 exercícios.
+          Se não ouves bem, voltamos atrás para ajustar o volume.
         </p>
         <div class="wizard-actions center" style="flex-wrap: wrap;">
           <button id="btn-practice-fail" class="btn-outline btn-large" type="button" style="border: 1.5px solid #e8c3c0; color: var(--error); background: #fff;">
             Não, preciso de ajustar
           </button>
           <button id="btn-practice-ok" class="btn-primary btn-large" type="button">
-            Confirmar e avançar
+            Sim, continuar!
           </button>
         </div>
       </section>
@@ -1566,6 +2107,259 @@ document.addEventListener("DOMContentLoaded", () => {
   const SNR_STEP = 2;
   const MAX_REPEATS = 3;
   const STORAGE_KEY = "treino_auditivo_3digitos_v2";
+  const FARM_KEY = "treino_auditivo_quinta_v1";
+  const TOTAL_DAYS = 28;
+  const ANIMALS = [
+    { id: "sheep", name: "ovelha", title: "Ganhaste uma ovelha!", week: 1 },
+    { id: "cow", name: "vaca", title: "Ganhaste uma vaca!", week: 2 },
+    { id: "chicken", name: "galinha", title: "Ganhaste uma galinha!", week: 3 },
+    { id: "pig", name: "porco", title: "Ganhaste um porco!", week: 4 }
+  ];
+
+  function todayIso() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function daysBetween(isoA, isoB) {
+    const a = new Date(isoA + "T00:00:00");
+    const b = new Date(isoB + "T00:00:00");
+    return Math.floor((b - a) / 86400000);
+  }
+
+  function getAnimalSvg(id, mood = "happy") {
+    if (typeof mood === "boolean") mood = mood ? "sad" : "happy";
+    const sad = mood === "sad";
+    const sleep = mood === "sleep";
+    const loved = mood === "loved";
+    const tear = sad
+      ? `<path d="M24 27 Q21 32 24 34 Q27 32 24 27 Z" fill="#4da6ff" />`
+      : "";
+    const zzz = sleep
+      ? `<g fill="#3f7368" font-family="sans-serif" font-weight="800">
+           <text x="41" y="18" font-size="9">z</text>
+           <text x="46" y="12" font-size="11">Z</text>
+           <text x="52" y="7" font-size="7">z</text>
+         </g>`
+      : "";
+    const hearts = loved
+      ? `<g fill="#e85d75">
+           <path d="M16 11 c-2-3-6-1-6 2 0 3 6 6 6 6 s6-3 6-6 c0-3-4-5-6-2z"/>
+           <path d="M44 9 c-1.5-2.2-4.5-0.8-4.5 1.5 0 2.2 4.5 4.5 4.5 4.5 s4.5-2.3 4.5-4.5 c0-2.3-3-3.7-4.5-1.5z"/>
+         </g>`
+      : "";
+    const closedEyesDark = `<path d="M23.5 22 Q26 24.5 28.5 22" fill="none" stroke="#3c4a46" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M31.5 22 Q34 24.5 36.5 22" fill="none" stroke="#3c4a46" stroke-width="1.8" stroke-linecap="round"/>`;
+    const closedEyesLight = `<path d="M23.5 26 Q26 28.5 28.5 26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M31.5 26 Q34 28.5 36.5 26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>`;
+    const mouth = sad
+      ? `<path d="M27 32 Q30 29 33 32" fill="none" stroke="#3c4a46" stroke-width="1.9" stroke-linecap="round"/>`
+      : sleep
+      ? `<circle cx="30" cy="31.5" r="1.3" fill="#3c4a46"/>`
+      : `<path d="M27 30 Q30 33 33 30" fill="none" stroke="#3c4a46" stroke-width="1.9" stroke-linecap="round"/>`;
+    if (id === "sheep") {
+      return `<svg viewBox="0 0 60 60" aria-label="Ovelha">
+        <!-- Patinhas com cascos -->
+        <rect x="20" y="42" width="5.5" height="9" rx="2.5" fill="#5a5a5a"/>
+        <rect x="34.5" y="42" width="5.5" height="9" rx="2.5" fill="#5a5a5a"/>
+        <rect x="20" y="49" width="5.5" height="3.5" rx="1.5" fill="#3a3a3a"/>
+        <rect x="34.5" y="49" width="5.5" height="3.5" rx="1.5" fill="#3a3a3a"/>
+        <!-- Lã fofinha em camadas -->
+        <circle cx="20" cy="31" r="10.5" fill="#ffffff" stroke="#d5dfdc" stroke-width="1.3"/>
+        <circle cx="40" cy="31" r="10.5" fill="#ffffff" stroke="#d5dfdc" stroke-width="1.3"/>
+        <circle cx="24" cy="22" r="10" fill="#ffffff" stroke="#d5dfdc" stroke-width="1.3"/>
+        <circle cx="36" cy="22" r="10" fill="#ffffff" stroke="#d5dfdc" stroke-width="1.3"/>
+        <circle cx="30" cy="19" r="10" fill="#ffffff" stroke="#d5dfdc" stroke-width="1.3"/>
+        <circle cx="30" cy="34" r="12" fill="#f9fbfa" stroke="#d5dfdc" stroke-width="1.3"/>
+        <!-- Orelhinhas -->
+        <ellipse cx="18" cy="27" rx="5.5" ry="3" transform="rotate(-22 18 27)" fill="#4a4a4a"/>
+        <ellipse cx="42" cy="27" rx="5.5" ry="3" transform="rotate(22 42 27)" fill="#4a4a4a"/>
+        <!-- Cabeça e tufo de lã -->
+        <circle cx="30" cy="28" r="10" fill="#4f4f4f"/>
+        <circle cx="26" cy="19" r="4" fill="#ffffff"/>
+        <circle cx="30" cy="18" r="4.5" fill="#ffffff"/>
+        <circle cx="34" cy="19" r="4" fill="#ffffff"/>
+        <!-- Bochechas -->
+        <circle cx="23.5" cy="30" r="2" fill="#f4a6b8" opacity="0.55"/>
+        <circle cx="36.5" cy="30" r="2" fill="#f4a6b8" opacity="0.55"/>
+        ${(sleep || loved) ? closedEyesLight : `<circle cx="26" cy="26" r="2" fill="#ffffff"/><circle cx="34" cy="26" r="2" fill="#ffffff"/><circle cx="26.5" cy="25.5" r="0.8" fill="#222"/><circle cx="34.5" cy="25.5" r="0.8" fill="#222"/>`}
+        ${sad ? `<path d="M27 32.5 Q30 29.5 33 32.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>` : sleep ? `<circle cx="30" cy="32" r="1.2" fill="#ffffff"/>` : `<path d="M27 30.5 Q30 33.8 33 30.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>`}
+        ${tear}${zzz}${hearts}
+      </svg>`;
+    }
+    if (id === "cow") {
+      return `<svg viewBox="0 0 60 60" aria-label="Vaca">
+        <!-- Cauda -->
+        <path d="M44 38 Q52 40 50 47" fill="none" stroke="#3c4a46" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="50" cy="48" r="2.2" fill="#3c4a46"/>
+        <!-- Patinhas com cascos -->
+        <rect x="18" y="43" width="5.5" height="9" rx="2" fill="#ffffff" stroke="#3c4a46" stroke-width="1.2"/>
+        <rect x="36.5" y="43" width="5.5" height="9" rx="2" fill="#ffffff" stroke="#3c4a46" stroke-width="1.2"/>
+        <rect x="18" y="49" width="5.5" height="3.5" rx="1.2" fill="#3c4a46"/>
+        <rect x="36.5" y="49" width="5.5" height="3.5" rx="1.2" fill="#3c4a46"/>
+        <!-- Corpo e manchas -->
+        <rect x="13" y="25" width="34" height="21" rx="10" fill="#ffffff" stroke="#3c4a46" stroke-width="1.4"/>
+        <ellipse cx="21" cy="35" rx="5.5" ry="4.5" fill="#3c4a46"/>
+        <ellipse cx="39" cy="33" rx="4.5" ry="4" fill="#3c4a46"/>
+        <!-- Chifres e orelhas -->
+        <path d="M22 15 Q19 9 24 12" fill="#f3d5a5" stroke="#3c4a46" stroke-width="1"/>
+        <path d="M38 15 Q41 9 36 12" fill="#f3d5a5" stroke="#3c4a46" stroke-width="1"/>
+        <ellipse cx="16.5" cy="21" rx="5" ry="3" transform="rotate(-20 16.5 21)" fill="#ffffff" stroke="#3c4a46" stroke-width="1.2"/>
+        <ellipse cx="43.5" cy="21" rx="5" ry="3" transform="rotate(20 43.5 21)" fill="#ffffff" stroke="#3c4a46" stroke-width="1.2"/>
+        <ellipse cx="16.5" cy="21" rx="2.8" ry="1.4" transform="rotate(-20 16.5 21)" fill="#f4b6c2"/>
+        <ellipse cx="43.5" cy="21" rx="2.8" ry="1.4" transform="rotate(20 43.5 21)" fill="#f4b6c2"/>
+        <!-- Cabeça e focinho -->
+        <ellipse cx="30" cy="24" rx="12" ry="10.5" fill="#ffffff" stroke="#3c4a46" stroke-width="1.4"/>
+        <ellipse cx="30" cy="29.5" rx="8.5" ry="5" fill="#f4b6c2" stroke="#d894a2" stroke-width="0.9"/>
+        <circle cx="27" cy="28.5" r="1.1" fill="#8d4455"/>
+        <circle cx="33" cy="28.5" r="1.1" fill="#8d4455"/>
+        ${(sleep || loved) ? closedEyesDark : `<circle cx="25.5" cy="21" r="2.1" fill="#3c4a46"/><circle cx="34.5" cy="21" r="2.1" fill="#3c4a46"/><circle cx="26.2" cy="20.3" r="0.7" fill="#fff"/><circle cx="35.2" cy="20.3" r="0.7" fill="#fff"/>`}
+        ${mouth}
+        ${tear}${zzz}${hearts}
+      </svg>`;
+    }
+    if (id === "chicken") {
+      return `<svg viewBox="0 0 60 60" aria-label="Galinha">
+        <!-- Patinhas -->
+        <path d="M24 46 L24 53 M21 53 L27 53" stroke="#e07a32" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M36 46 L36 53 M33 53 L39 53" stroke="#e07a32" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Crista -->
+        <path d="M25 14 Q29 6 32 13 Q35 7 38 14 Q34 17 22 15 Q22 10 25 14 Z" fill="#e05a47"/>
+        <!-- Corpo -->
+        <ellipse cx="30" cy="33" rx="14.5" ry="15" fill="#ffe066" stroke="#e0b83a" stroke-width="1.4"/>
+        <!-- Asinhas laterais -->
+        <path d="M16 32 Q11 38 19 42 Q21 37 16 32 Z" fill="#f7cf46" stroke="#e0b83a" stroke-width="1.2"/>
+        <path d="M44 32 Q49 38 41 42 Q39 37 44 32 Z" fill="#f7cf46" stroke="#e0b83a" stroke-width="1.2"/>
+        <!-- Bochechas -->
+        <circle cx="21.5" cy="30" r="2.2" fill="#f49d6e" opacity="0.55"/>
+        <circle cx="38.5" cy="30" r="2.2" fill="#f49d6e" opacity="0.55"/>
+        ${(sleep || loved) ? `<path d="M22.5 26 Q25 28.5 27.5 26" fill="none" stroke="#3c4a46" stroke-width="1.8" stroke-linecap="round"/><path d="M32.5 26 Q35 28.5 37.5 26" fill="none" stroke="#3c4a46" stroke-width="1.8" stroke-linecap="round"/>` : `<circle cx="25" cy="26" r="2.2" fill="#3c4a46"/><circle cx="35" cy="26" r="2.2" fill="#3c4a46"/><circle cx="25.7" cy="25.3" r="0.7" fill="#fff"/><circle cx="35.7" cy="25.3" r="0.7" fill="#fff"/>`}
+        <!-- Bico e papo -->
+        <polygon points="26.5,29.5 33.5,29.5 30,36" fill="#e07a32"/>
+        <circle cx="30" cy="36.5" r="2.2" fill="#e05a47"/>
+        ${tear}${zzz}${hearts}
+      </svg>`;
+    }
+    // pig
+    return `<svg viewBox="0 0 60 60" aria-label="Porco">
+      <!-- Rabinho encaracolado -->
+      <path d="M45 36 C51 35 52 29 47 30 C44 31 46 35 50 33" fill="none" stroke="#e38da0" stroke-width="2" stroke-linecap="round"/>
+      <!-- Patinhas com cascos -->
+      <rect x="19" y="44" width="5.5" height="8" rx="2" fill="#f4a6b8"/>
+      <rect x="35.5" y="44" width="5.5" height="8" rx="2" fill="#f4a6b8"/>
+      <rect x="19" y="49.5" width="5.5" height="3" rx="1.2" fill="#b86b7d"/>
+      <rect x="35.5" y="49.5" width="5.5" height="3" rx="1.2" fill="#b86b7d"/>
+      <!-- Orelhinhas -->
+      <polygon points="16,24 20,12 28,20" fill="#f4a6b8" stroke="#e38da0" stroke-width="1"/>
+      <polygon points="44,24 40,12 32,20" fill="#f4a6b8" stroke="#e38da0" stroke-width="1"/>
+      <polygon points="19,22 21,15 26,20" fill="#f9d0d9"/>
+      <polygon points="41,22 39,15 34,20" fill="#f9d0d9"/>
+      <!-- Corpo -->
+      <ellipse cx="30" cy="33" rx="16.5" ry="14.5" fill="#f8b9c6" stroke="#e38da0" stroke-width="1.4"/>
+      <!-- Bochechas -->
+      <circle cx="20.5" cy="31" r="2.6" fill="#f08ea3" opacity="0.55"/>
+      <circle cx="39.5" cy="31" r="2.6" fill="#f08ea3" opacity="0.55"/>
+      <!-- Focinho -->
+      <ellipse cx="30" cy="31.5" rx="7.5" ry="5.2" fill="#f08ea3" stroke="#db768c" stroke-width="0.9"/>
+      <circle cx="27.3" cy="31.5" r="1.4" fill="#8d4455"/>
+      <circle cx="32.7" cy="31.5" r="1.4" fill="#8d4455"/>
+      ${(sleep || loved) ? `<path d="M21.5 24 Q24 26.5 26.5 24" fill="none" stroke="#3c4a46" stroke-width="1.8" stroke-linecap="round"/><path d="M33.5 24 Q36 26.5 38.5 24" fill="none" stroke="#3c4a46" stroke-width="1.8" stroke-linecap="round"/>` : `<circle cx="24" cy="24" r="2.1" fill="#3c4a46"/><circle cx="36" cy="24" r="2.1" fill="#3c4a46"/><circle cx="24.7" cy="23.3" r="0.7" fill="#fff"/><circle cx="36.7" cy="23.3" r="0.7" fill="#fff"/>`}
+      ${tear}${zzz}${hearts}
+    </svg>`;
+  }
+
+  function loadFarmState() {
+    const today = todayIso();
+    const fresh = {
+      startDate: today,
+      lastSeenDate: today,
+      simDayOffset: 0,
+      giftsOpenedByWeek: {},
+      fedDays: {},
+      finalShown: false
+    };
+    try {
+      const raw = localStorage.getItem(FARM_KEY);
+      if (!raw) return fresh;
+      const parsed = JSON.parse(raw);
+      return Object.assign(fresh, parsed);
+    } catch (_) {
+      return fresh;
+    }
+  }
+
+  function saveFarmState() {
+    try {
+      localStorage.setItem(FARM_KEY, JSON.stringify(state.farm));
+    } catch (_) {}
+  }
+
+  function getCurrentDayNumber() {
+    const diff = daysBetween(state.farm.startDate, todayIso());
+    return Math.max(1, diff + 1 + (state.farm.simDayOffset || 0));
+  }
+
+  function getCurrentWeekNumber() {
+    return Math.min(4, Math.floor((getCurrentDayNumber() - 1) / 7) + 1);
+  }
+
+  function getTodayCompletedMap() {
+    const dayNum = getCurrentDayNumber();
+    const dayEntry = state.daysHistory[dayNum];
+    return dayEntry && dayEntry.exercises ? dayEntry.exercises : {};
+  }
+
+  function getCompletedCountForDay(dayNum) {
+    const entry = state.daysHistory[dayNum];
+    if (!entry || !entry.exercises) return 0;
+    return Object.keys(entry.exercises).length;
+  }
+
+  function isYesterdayMissed() {
+    const dayNum = getCurrentDayNumber();
+    if (dayNum <= 1) return false;
+    return getCompletedCountForDay(dayNum - 1) < TOTAL_EXERCISES;
+  }
+
+  function isAnimalSadToday() {
+    const dayNum = getCurrentDayNumber();
+    if (state.farm.fedDays[dayNum]) return false;
+    return isYesterdayMissed();
+  }
+
+  function loadDaysHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed._format === "days_v1" && parsed.days) {
+        return parsed.days;
+      }
+      // Migrate old flat history (keys "1".."6") into Day 1
+      const keys = Object.keys(parsed || {});
+      if (keys.length && keys.every((k) => /^[1-6]$/.test(k))) {
+        return {
+          1: {
+            dayNumber: 1,
+            date: new Date().toLocaleDateString("pt-PT"),
+            exercises: parsed
+          }
+        };
+      }
+      return {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveDaysHistory() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ _format: "days_v1", days: state.daysHistory }));
+    } catch (_) {}
+  }
 
   const audio = new AudioEngine();
 
@@ -1589,7 +2383,11 @@ document.addEventListener("DOMContentLoaded", () => {
     isPlaying: false,
     isFeedback: false,
     autoNextTimer: null,
-    history: loadHistory()
+    farm: loadFarmState(),
+    daysHistory: loadDaysHistory(),
+    selectedResultDay: null,
+    selectedResultEx: null,
+    expandedDays: {}
   };
 
   const views = {
@@ -1646,6 +2444,8 @@ document.addEventListener("DOMContentLoaded", () => {
     repeatsLeft: document.getElementById("repeats-left"),
     resultsTitle: document.getElementById("results-title"),
     resultsSelect: document.getElementById("results-select"),
+    resultsDaysList: document.getElementById("results-days-list"),
+    resultsDetailTitle: document.getElementById("results-detail-title"),
     resultsEmpty: document.getElementById("results-empty"),
     resultsContent: document.getElementById("results-content"),
     statAccuracy: document.getElementById("stat-accuracy"),
@@ -1654,22 +2454,323 @@ document.addEventListener("DOMContentLoaded", () => {
     statBestSnr: document.getElementById("stat-best-snr"),
     snrChart: document.getElementById("snr-chart"),
     btnClearHistory: document.getElementById("btn-clear-history"),
-    btnResultsMenu: document.getElementById("btn-results-menu")
+    btnResultsMenu: document.getElementById("btn-results-menu"),
+    farmWidget: document.getElementById("farm-widget"),
+    farmDayBadge: document.getElementById("farm-day-badge"),
+    farmAnimalsLayer: document.getElementById("farm-animals-layer"),
+    farmStatusText: document.getElementById("farm-status-text"),
+    giftOverlay: document.getElementById("gift-overlay"),
+    giftWeekBadge: document.getElementById("gift-week-badge"),
+    giftClosedState: document.getElementById("gift-closed-state"),
+    giftOpenState: document.getElementById("gift-open-state"),
+    giftOpenBadge: document.getElementById("gift-open-badge"),
+    giftAnimalReveal: document.getElementById("gift-animal-reveal"),
+    giftAnimalTitle: document.getElementById("gift-animal-title"),
+    giftAnimalDesc: document.getElementById("gift-animal-desc"),
+    btnOpenGift: document.getElementById("btn-open-gift"),
+    dailyStatusOverlay: document.getElementById("daily-status-overlay"),
+    dailyStatusBadge: document.getElementById("daily-status-badge"),
+    dailyStatusAnimals: document.getElementById("daily-status-animals"),
+    dailyStatusTitle: document.getElementById("daily-status-title"),
+    dailyStatusDesc: document.getElementById("daily-status-desc"),
+    btnDailyStatusContinue: document.getElementById("btn-daily-status-continue"),
+    btnFoodContinue: document.getElementById("btn-food-continue"),
+    btnGiftContinue: document.getElementById("btn-gift-continue"),
+    foodOverlay: document.getElementById("food-overlay"),
+    foodAnimalPreview: document.getElementById("food-animal-preview"),
+    foodDesc: document.getElementById("food-desc"),
+    btnFeedAnimal: document.getElementById("btn-feed-animal"),
+    foodBtnLabel: document.getElementById("food-btn-label"),
+    finalOverlay: document.getElementById("final-overlay"),
+    finalFarmAnimals: document.getElementById("final-farm-animals"),
+    btnFinalClose: document.getElementById("btn-final-close"),
+    confettiCanvas: document.getElementById("confetti-canvas"),
+    btnDevFarmToggle: document.getElementById("btn-dev-farm-toggle"),
+    devFarmPanel: document.getElementById("dev-farm-panel"),
+    btnSimNextDay: document.getElementById("btn-sim-next-day"),
+    btnSimNextDayHappy: document.getElementById("btn-sim-next-day-happy"),
+    btnSimCompleteAll: document.getElementById("btn-sim-complete-all"),
+    btnSimNextWeek: document.getElementById("btn-sim-next-week"),
+    btnSimNextWeekHappy: document.getElementById("btn-sim-next-week-happy"),
+    btnSimGift: document.getElementById("btn-sim-gift"),
+    btnSimFeed: document.getElementById("btn-sim-feed"),
+    btnSimFinal: document.getElementById("btn-sim-final"),
+    btnSimClearStorage: document.getElementById("btn-sim-clear-storage")
   };
 
-  function loadHistory() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch (_) {
-      return {};
+  function launchConfetti() {
+    const canvas = els.confettiCanvas;
+    if (!canvas) return;
+    canvas.classList.remove("hidden");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ["#3f7368", "#f4a261", "#e86f51", "#ffe066", "#2e8b67", "#8ecae6", "#f4b6c2"];
+    const pieces = Array.from({ length: 90 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 140,
+      w: 6 + Math.random() * 8,
+      h: 4 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: -2.2 + Math.random() * 4.4,
+      vy: 2.5 + Math.random() * 4.2,
+      rot: Math.random() * Math.PI * 2,
+      vrot: -0.15 + Math.random() * 0.3
+    }));
+    let frame = 0;
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 130) {
+        requestAnimationFrame(step);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.add("hidden");
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  let farmWalkTimers = [];
+
+  function clearFarmWalkTimers() {
+    farmWalkTimers.forEach((id) => clearTimeout(id));
+    farmWalkTimers = [];
+  }
+
+  function startAnimalRoam(el, startX, startY, isSad) {
+    // Limites seguros dentro da cerca (scene ~312x184, animal 64x64)
+    const MIN_X = 16;
+    const MAX_X = 228;
+    const MIN_Y = 24;   // mais perto da cerca traseira
+    const MAX_Y = 104;  // mais perto da cerca frontal
+
+    let x = startX;
+    let y = startY;
+    const applyPos = (px, py, hopOffset = 0) => {
+      el.style.left = `${px.toFixed(1)}px`;
+      el.style.top = `${(py - hopOffset).toFixed(1)}px`;
+      el.style.zIndex = String(10 + Math.round(py));
+    };
+    applyPos(x, y, 0);
+
+    function scheduleNextDestination() {
+      const pauseMin = isSad ? 3500 : 2000;
+      const pauseMax = isSad ? 7500 : 5000;
+      const wait = pauseMin + Math.random() * (pauseMax - pauseMin);
+      const t = setTimeout(() => {
+        if (!el.isConnected) return;
+        const tx = MIN_X + Math.random() * (MAX_X - MIN_X);
+        const ty = MIN_Y + Math.random() * (MAX_Y - MIN_Y);
+        walkToward(tx, ty);
+      }, wait);
+      farmWalkTimers.push(t);
+    }
+
+    function walkToward(tx, ty) {
+      if (!el.isConnected) return;
+      const dx = tx - x;
+      const dy = ty - y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 4) {
+        scheduleNextDestination();
+        return;
+      }
+      const stepLen = isSad ? 11 : 16;
+      const ratio = Math.min(1, stepLen / dist);
+      const nextX = x + dx * ratio;
+      const nextY = y + dy * ratio;
+      const hopPeak = isSad ? 6 : 11;
+      const hopDuration = isSad ? 280 : 210;
+      const stepPause = isSad ? 240 : 140;
+      const startTime = performance.now();
+
+      function animateHop(now) {
+        if (!el.isConnected) return;
+        const p = Math.min(1, (now - startTime) / hopDuration);
+        const cx = x + (nextX - x) * p;
+        const cy = y + (nextY - y) * p;
+        const arc = Math.sin(p * Math.PI) * hopPeak;
+        applyPos(cx, cy, arc);
+        if (p < 1) {
+          requestAnimationFrame(animateHop);
+        } else {
+          x = nextX;
+          y = nextY;
+          applyPos(x, y, 0);
+          const t = setTimeout(() => walkToward(tx, ty), stepPause);
+          farmWalkTimers.push(t);
+        }
+      }
+      requestAnimationFrame(animateHop);
+    }
+
+    // Arranque imediato (ligeiramente desfasado entre animais)
+    const initDelay = 120 + Math.random() * 480;
+    const t0 = setTimeout(() => {
+      if (!el.isConnected) return;
+      const tx = MIN_X + Math.random() * (MAX_X - MIN_X);
+      const ty = MIN_Y + Math.random() * (MAX_Y - MIN_Y);
+      walkToward(tx, ty);
+    }, initDelay);
+    farmWalkTimers.push(t0);
+  }
+
+  function renderFarmWidget() {
+    clearFarmWalkTimers();
+    const dayNum = getCurrentDayNumber();
+    const weekNum = getCurrentWeekNumber();
+    const sad = isAnimalSadToday();
+    const fedToday = !!state.farm.fedDays[dayNum];
+    const doneCount = getCompletedCountForDay(dayNum);
+
+    els.farmDayBadge.textContent = `Dia ${dayNum} · Sem. ${weekNum}`;
+    els.farmAnimalsLayer.innerHTML = "";
+
+    const positions = [20, 84, 148, 210];
+    const startYs = [72, 54, 82, 62];
+    if (!state.farm.awakenedAnimals) state.farm.awakenedAnimals = {};
+    let hasSleepingAnimal = false;
+    let visibleCount = 0;
+    for (let w = 1; w <= weekNum; w++) {
+      if (!state.farm.giftsOpenedByWeek[w]) continue;
+      visibleCount++;
+      const animal = ANIMALS[w - 1];
+      const div = document.createElement("div");
+      const isSleeping = !state.farm.awakenedAnimals[w];
+      if (isSleeping) hasSleepingAnimal = true;
+      const mood = isSleeping ? "sleep" : sad ? "sad" : "happy";
+      const cls = isSleeping ? "sleep" : sad ? "sad" : "hop";
+      div.className = `farm-animal ${cls}`;
+      div.innerHTML = getAnimalSvg(animal.id, mood);
+      els.farmAnimalsLayer.appendChild(div);
+      if (isSleeping) {
+        div.style.left = `${positions[w - 1]}px`;
+        div.style.top = `${startYs[w - 1]}px`;
+        div.style.zIndex = String(10 + startYs[w - 1]);
+      } else {
+        startAnimalRoam(div, positions[w - 1], startYs[w - 1], sad);
+      }
+    }
+
+    if (visibleCount === 0) {
+      els.farmStatusText.textContent = "Abre o presente para ganhares o teu primeiro animal!";
+    } else if (fedToday) {
+      els.farmStatusText.textContent = visibleCount === 1
+        ? "A tua ovelha está feliz e alimentada!"
+        : "Os teus animais estão felizes e alimentados!";
+    } else if (hasSleepingAnimal && !sad) {
+      els.farmStatusText.textContent = "O animal está a dormir, completa os exercícios todos para o acordares!";
+    } else if (sad) {
+      els.farmStatusText.textContent = visibleCount === 1
+        ? "A ovelha está triste… faz os 6 exercícios hoje!"
+        : "Os teus animais estão tristes… faz os 6 exercícios hoje!";
+    } else {
+      els.farmStatusText.textContent = `Hoje: ${doneCount}/6 exercícios concluídos`;
     }
   }
 
-  function saveHistory() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
-    } catch (_) {}
+  function openGiftModal(weekNum) {
+    const animal = ANIMALS[Math.min(4, Math.max(1, weekNum)) - 1];
+    els.giftWeekBadge.textContent = `Semana ${animal.week}`;
+    els.giftOpenBadge.textContent = `Semana ${animal.week} · Novo amigo!`;
+    els.giftAnimalReveal.innerHTML = getAnimalSvg(animal.id, "sleep");
+    els.giftAnimalTitle.textContent = animal.title;
+    els.giftClosedState.classList.remove("hidden");
+    els.giftOpenState.classList.add("hidden");
+    els.giftOverlay.classList.remove("hidden");
+    els.giftOverlay.dataset.week = String(animal.week);
+  }
+
+  function openDailyStatusModal(isHappy) {
+    const weekNum = getCurrentWeekNumber();
+    const prevWeek = Math.max(1, Math.min(4, Math.floor((getCurrentDayNumber() - 2) / 7) + 1));
+    const count = Math.min(weekNum, prevWeek);
+    const unlocked = ANIMALS.slice(0, count).filter((a) => state.farm.giftsOpenedByWeek[a.week]);
+    if (unlocked.length === 0) unlocked.push(ANIMALS[0]);
+    const single = unlocked.length === 1;
+    els.dailyStatusBadge.textContent = isHappy ? "Excelente trabalho!" : "Novo dia!";
+    els.dailyStatusTitle.textContent = isHappy ? "Parabéns!" : "Vamos tentar de novo!";
+    els.dailyStatusAnimals.innerHTML = unlocked
+      .map((a) => getAnimalSvg(a.id, isHappy ? "loved" : "sad"))
+      .join("");
+    if (isHappy) {
+      els.dailyStatusDesc.textContent = single
+        ? `Fizeste todos os exercícios ontem e por isso a ${unlocked[0].name} está feliz. Continua o bom trabalho!`
+        : "Fizeste todos os exercícios ontem e por isso os teus animais estão felizes. Continua o bom trabalho!";
+    } else {
+      els.dailyStatusDesc.textContent = single
+        ? `Não fizeste os exercícios todos ontem e a ${unlocked[0].name} ficou triste. Não te preocupes porque hoje é um novo dia — tenta novamente!`
+        : "Não fizeste os exercícios todos ontem e os teus animais ficaram tristes. Não te preocupes porque hoje é um novo dia — tenta novamente!";
+    }
+    els.dailyStatusOverlay.classList.remove("hidden");
+  }
+
+  function openFoodModal() {
+    const weekNum = getCurrentWeekNumber();
+    const unlocked = ANIMALS.slice(0, weekNum);
+    const single = unlocked.length === 1;
+    if (!state.farm.awakenedAnimals) state.farm.awakenedAnimals = {};
+    els.foodAnimalPreview.innerHTML = unlocked
+      .map((a) => getAnimalSvg(a.id, state.farm.awakenedAnimals[a.week] ? "happy" : "sleep"))
+      .join("");
+    els.foodDesc.textContent = single
+      ? `Carrega na comida para dares de comer à tua ${unlocked[0].name} e deixá-la feliz!`
+      : "Carrega na comida para dares de comer a todos os teus animais e deixá-los felizes!";
+    els.foodBtnLabel.textContent = "Dar de comer!";
+    els.btnFeedAnimal.classList.remove("hidden");
+    els.btnFoodContinue.classList.add("hidden");
+    els.foodOverlay.classList.remove("hidden");
+  }
+
+  function openFinalModal() {
+    els.finalFarmAnimals.innerHTML = ANIMALS.map(
+      (a, idx) => `<div class="farm-animal ${idx % 2 === 0 ? "hop" : "hop-fast"}">${getAnimalSvg(a.id, "loved")}</div>`
+    ).join("");
+    els.finalOverlay.classList.remove("hidden");
+    launchConfetti();
+  }
+
+  function checkDailyAndWeeklyPopups() {
+    const dayNum = getCurrentDayNumber();
+    const weekNum = getCurrentWeekNumber();
+    if (dayNum >= TOTAL_DAYS && !state.farm.finalShown) {
+      state.farm.finalShown = true;
+      saveFarmState();
+      openFinalModal();
+      return;
+    }
+    if (dayNum > 1 && state.farm.lastDailyPopupDay !== dayNum) {
+      state.farm.lastDailyPopupDay = dayNum;
+      const missed = isYesterdayMissed();
+      if (missed) {
+        const prevWeek = Math.max(1, Math.min(4, Math.floor((dayNum - 2) / 7) + 1));
+        if (!state.farm.awakenedAnimals) state.farm.awakenedAnimals = {};
+        for (let w = 1; w <= prevWeek; w++) {
+          if (state.farm.giftsOpenedByWeek[w]) {
+            state.farm.awakenedAnimals[w] = true;
+          }
+        }
+      }
+      saveFarmState();
+      renderFarmWidget();
+      openDailyStatusModal(!missed);
+      return;
+    }
+    if (!state.farm.giftsOpenedByWeek[weekNum]) {
+      openGiftModal(weekNum);
+    }
   }
 
   function stopAllAudio() {
@@ -1694,7 +2795,13 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.entries(views).forEach(([key, el]) => {
       el.classList.toggle("active", key === name);
     });
-    if (name === "menu") renderExerciseMenu();
+    els.farmWidget.classList.toggle("visible", name === "menu");
+    document.body.classList.toggle("farm-visible", name === "menu");
+    if (name === "menu") {
+      renderExerciseMenu();
+      renderFarmWidget();
+      checkDailyAndWeeklyPopups();
+    }
     if (name === "results") renderResults();
   }
 
@@ -1831,16 +2938,26 @@ document.addEventListener("DOMContentLoaded", () => {
   // Exercise menu
   function renderExerciseMenu() {
     els.exerciseGrid.innerHTML = "";
+    const todayMap = getTodayCompletedMap();
     for (let i = 1; i <= TOTAL_EXERCISES; i++) {
-      const rec = state.history[i];
+      const rec = todayMap[i];
       const card = document.createElement("div");
       card.className = `exercise-card${rec ? " done" : ""}`;
 
       const accuracy = rec
         ? `${Math.round((rec.correctCount / rec.trials.length) * 100)}% acerto · S/R ${formatSnr(rec.finalSnr)}`
-        : "25 sequências · ~5 min";
+        : "25 jogos · mais ou menos 5 min";
+
+      const starHtml = rec
+        ? `<div class="exercise-star" title="Exercício concluído hoje!" aria-label="Concluído hoje">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2e8b67" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>`
+        : "";
 
       card.innerHTML = `
+        ${starHtml}
         <h3>Exercício ${i}</h3>
         <span class="voice-badge">${getExerciseVoiceLabel(i)}</span>
         <p class="exercise-meta">${accuracy}</p>
@@ -1853,6 +2970,166 @@ document.addEventListener("DOMContentLoaded", () => {
       els.exerciseGrid.appendChild(card);
     }
   }
+
+  // Gamification modal events
+  els.btnOpenGift.addEventListener("click", () => {
+    els.giftClosedState.classList.add("hidden");
+    els.giftOpenState.classList.remove("hidden");
+    launchConfetti();
+  });
+  els.btnGiftContinue.addEventListener("click", () => {
+    const w = Number(els.giftOverlay.dataset.week) || getCurrentWeekNumber();
+    state.farm.giftsOpenedByWeek[w] = true;
+    saveFarmState();
+    els.giftOverlay.classList.add("hidden");
+    renderFarmWidget();
+  });
+  els.btnDailyStatusContinue.addEventListener("click", () => {
+    els.dailyStatusOverlay.classList.add("hidden");
+    const weekNum = getCurrentWeekNumber();
+    if (!state.farm.giftsOpenedByWeek[weekNum]) {
+      openGiftModal(weekNum);
+    }
+  });
+  els.btnFeedAnimal.addEventListener("click", () => {
+    const dayNum = getCurrentDayNumber();
+    const weekNum = getCurrentWeekNumber();
+    if (!state.farm.awakenedAnimals) state.farm.awakenedAnimals = {};
+    for (let w = 1; w <= weekNum; w++) {
+      state.farm.awakenedAnimals[w] = true;
+    }
+    state.farm.fedDays[dayNum] = true;
+    saveFarmState();
+    const unlocked = ANIMALS.slice(0, weekNum);
+    els.foodAnimalPreview.innerHTML = unlocked
+      .map((a) => getAnimalSvg(a.id, "loved"))
+      .join("");
+    els.foodDesc.textContent = unlocked.length === 1
+      ? `A tua ${unlocked[0].name} está super feliz e alimentada!`
+      : "Todos os teus animais estão super felizes e alimentados!";
+    els.btnFeedAnimal.classList.add("hidden");
+    els.btnFoodContinue.classList.remove("hidden");
+    launchConfetti();
+    renderFarmWidget();
+  });
+  els.btnFoodContinue.addEventListener("click", () => {
+    els.foodOverlay.classList.add("hidden");
+  });
+  els.btnFinalClose.addEventListener("click", () => {
+    els.finalOverlay.classList.add("hidden");
+  });
+
+  // Farm test mode toggle
+  els.btnDevFarmToggle.addEventListener("click", () => {
+    const isHidden = els.devFarmPanel.classList.toggle("hidden");
+    els.btnDevFarmToggle.classList.toggle("active", !isHidden);
+  });
+
+  // Farm simulator buttons
+  els.btnSimNextDay.addEventListener("click", () => {
+    state.farm.simDayOffset = (state.farm.simDayOffset || 0) + 1;
+    saveFarmState();
+    renderExerciseMenu();
+    renderFarmWidget();
+    checkDailyAndWeeklyPopups();
+  });
+  function advanceDaysWithAllDone(days) {
+    const prevDay = getCurrentDayNumber();
+    const targetPrevDay = prevDay + days - 1;
+    for (const d of [prevDay, targetPrevDay]) {
+      if (!state.daysHistory[d]) {
+        state.daysHistory[d] = { date: todayIso(), exercises: {} };
+      }
+      if (!state.daysHistory[d].exercises) {
+        state.daysHistory[d].exercises = {};
+      }
+      for (let i = 1; i <= TOTAL_EXERCISES; i++) {
+        if (!state.daysHistory[d].exercises[i]) {
+          state.daysHistory[d].exercises[i] = {
+            exercise: i,
+            voice: getExerciseVoiceLabel(i),
+            srt: 0,
+            trials: []
+          };
+        }
+      }
+      state.farm.fedDays[d] = true;
+    }
+    if (!state.farm.awakenedAnimals) state.farm.awakenedAnimals = {};
+    for (let w = 1; w <= getCurrentWeekNumber(); w++) {
+      state.farm.awakenedAnimals[w] = true;
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ _format: "days_v1", days: state.daysHistory }));
+    } catch (_) {}
+    state.farm.simDayOffset = (state.farm.simDayOffset || 0) + days;
+    saveFarmState();
+    renderExerciseMenu();
+    renderFarmWidget();
+    checkDailyAndWeeklyPopups();
+  }
+  els.btnSimNextDayHappy.addEventListener("click", (e) => {
+    const d = e.currentTarget.closest("details");
+    if (d) d.open = false;
+    advanceDaysWithAllDone(1);
+  });
+  els.btnSimNextWeek.addEventListener("click", (e) => {
+    const d = e.currentTarget.closest("details");
+    if (d) d.open = false;
+    state.farm.simDayOffset = (state.farm.simDayOffset || 0) + 7;
+    saveFarmState();
+    renderExerciseMenu();
+    renderFarmWidget();
+    checkDailyAndWeeklyPopups();
+  });
+  els.btnSimNextWeekHappy.addEventListener("click", (e) => {
+    const d = e.currentTarget.closest("details");
+    if (d) d.open = false;
+    advanceDaysWithAllDone(7);
+  });
+  els.btnSimGift.addEventListener("click", () => {
+    openGiftModal(getCurrentWeekNumber());
+  });
+  els.btnSimFeed.addEventListener("click", () => {
+    openFoodModal();
+  });
+  els.btnSimFinal.addEventListener("click", () => {
+    openFinalModal();
+  });
+  els.btnSimCompleteAll.addEventListener("click", () => {
+    const dayNum = getCurrentDayNumber();
+    if (!state.daysHistory[dayNum]) {
+      state.daysHistory[dayNum] = { date: todayIso(), exercises: {} };
+    }
+    if (!state.daysHistory[dayNum].exercises) {
+      state.daysHistory[dayNum].exercises = {};
+    }
+    for (let i = 1; i <= TOTAL_EXERCISES; i++) {
+      if (!state.daysHistory[dayNum].exercises[i]) {
+        state.daysHistory[dayNum].exercises[i] = {
+          exercise: i,
+          voice: getExerciseVoiceLabel(i),
+          srt: 0,
+          trials: []
+        };
+      }
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ _format: "days_v1", days: state.daysHistory }));
+    } catch (_) {}
+    renderExerciseMenu();
+    renderFarmWidget();
+  });
+  els.btnSimClearStorage.addEventListener("click", () => {
+    localStorage.clear();
+    state.farm = loadFarmState();
+    state.daysHistory = {};
+    state.selectedResultDay = null;
+    state.selectedResultEx = null;
+    state.expandedDays = {};
+    renderExerciseMenu();
+    renderFarmWidget();
+  });
 
   // Training flow
   function startPractice() {
@@ -2100,7 +3377,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const avgSnr = snrs.reduce((a, b) => a + b, 0) / snrs.length;
     const bestSnr = Math.min(...snrs);
 
-    state.history[state.currentExercise] = {
+    const dayNum = getCurrentDayNumber();
+    if (!state.daysHistory[dayNum]) {
+      state.daysHistory[dayNum] = {
+        dayNumber: dayNum,
+        date: new Date().toLocaleDateString("pt-PT"),
+        exercises: {}
+      };
+    }
+    state.daysHistory[dayNum].exercises[state.currentExercise] = {
       exercise: state.currentExercise,
       voice: getExerciseVoiceLabel(state.currentExercise),
       date: new Date().toLocaleDateString("pt-PT"),
@@ -2110,53 +3395,115 @@ document.addEventListener("DOMContentLoaded", () => {
       bestSnr,
       trials: state.trialsLog
     };
-    saveHistory();
-    showView("results");
-    els.resultsSelect.value = String(state.currentExercise);
-    drawSelectedResult(state.currentExercise);
+    saveDaysHistory();
+    state.selectedResultDay = dayNum;
+    state.selectedResultEx = state.currentExercise;
+    state.expandedDays[dayNum] = true;
+
+    const doneToday = getCompletedCountForDay(dayNum);
+    if (doneToday >= TOTAL_EXERCISES && !state.farm.fedDays[dayNum]) {
+      showView("menu");
+      openFoodModal();
+    } else {
+      showView("results");
+    }
   }
 
-  // Results & Chart
+  // Results & Accordion List
   function renderResults() {
-    const keys = Object.keys(state.history).sort((a, b) => Number(a) - Number(b));
-    if (!keys.length) {
+    const dayKeys = Object.keys(state.daysHistory)
+      .filter((d) => state.daysHistory[d] && Object.keys(state.daysHistory[d].exercises || {}).length > 0)
+      .sort((a, b) => Number(b) - Number(a));
+
+    if (!dayKeys.length) {
       els.resultsEmpty.classList.remove("hidden");
+      els.resultsDaysList.classList.add("hidden");
       els.resultsContent.classList.add("hidden");
       els.resultsSelect.classList.add("hidden");
       return;
     }
 
     els.resultsEmpty.classList.add("hidden");
+    els.resultsDaysList.classList.remove("hidden");
+    els.resultsSelect.classList.add("hidden");
+
+    if (!state.selectedResultDay || !state.daysHistory[state.selectedResultDay]) {
+      state.selectedResultDay = Number(dayKeys[0]);
+    }
+    const selDayEntry = state.daysHistory[state.selectedResultDay];
+    const exKeysInSelDay = Object.keys(selDayEntry.exercises || {}).sort((a, b) => Number(a) - Number(b));
+    if (!state.selectedResultEx || !selDayEntry.exercises[state.selectedResultEx]) {
+      state.selectedResultEx = Number(exKeysInSelDay[0]);
+    }
+    if (state.expandedDays[state.selectedResultDay] === undefined) {
+      state.expandedDays[state.selectedResultDay] = true;
+    }
+
+    els.resultsDaysList.innerHTML = "";
+    dayKeys.forEach((dayKey) => {
+      const dayNum = Number(dayKey);
+      const entry = state.daysHistory[dayKey];
+      const exKeys = Object.keys(entry.exercises || {}).sort((a, b) => Number(a) - Number(b));
+      const isExpanded = !!state.expandedDays[dayNum];
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "day-accordion";
+
+      const header = document.createElement("button");
+      header.type = "button";
+      header.className = "day-accordion-header";
+      header.innerHTML = `
+        <span>${isExpanded ? "▾" : "▸"} Dia ${dayNum}</span>
+        <span class="day-accordion-meta">${entry.date || ""} · ${exKeys.length}/6 exercícios</span>
+      `;
+      header.addEventListener("click", () => {
+        state.expandedDays[dayNum] = !state.expandedDays[dayNum];
+        renderResults();
+      });
+
+      const body = document.createElement("div");
+      body.className = `day-accordion-body${isExpanded ? "" : " collapsed"}`;
+      exKeys.forEach((exKey) => {
+        const exNum = Number(exKey);
+        const rec = entry.exercises[exKey];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = dayNum === Number(state.selectedResultDay) && exNum === Number(state.selectedResultEx);
+        btn.className = `day-ex-btn${active ? " active" : ""}`;
+        btn.textContent = `Ex. ${exNum} (${Math.round((rec.correctCount / rec.trials.length) * 100)}%)`;
+        btn.addEventListener("click", () => {
+          state.selectedResultDay = dayNum;
+          state.selectedResultEx = exNum;
+          renderResults();
+        });
+        body.appendChild(btn);
+      });
+
+      wrapper.appendChild(header);
+      wrapper.appendChild(body);
+      els.resultsDaysList.appendChild(wrapper);
+    });
+
     els.resultsContent.classList.remove("hidden");
-    els.resultsSelect.classList.remove("hidden");
-
-    els.resultsSelect.innerHTML = keys
-      .map((k) => `<option value="${k}">Exercício ${k} (${state.history[k].voice})</option>`)
-      .join("");
-
-    const defaultKey = state.currentExercise && state.history[state.currentExercise]
-      ? String(state.currentExercise)
-      : keys[keys.length - 1];
-
-    els.resultsSelect.value = defaultKey;
-    drawSelectedResult(Number(defaultKey));
+    drawSelectedResult(state.selectedResultDay, state.selectedResultEx);
   }
 
-  els.resultsSelect.addEventListener("change", (e) => {
-    drawSelectedResult(Number(e.target.value));
-  });
-
   els.btnClearHistory.addEventListener("click", () => {
-    state.history = {};
-    saveHistory();
+    state.daysHistory = {};
+    state.selectedResultDay = null;
+    state.selectedResultEx = null;
+    state.expandedDays = {};
+    saveDaysHistory();
     renderResults();
   });
 
-  function drawSelectedResult(exNum) {
-    const rec = state.history[exNum];
+  function drawSelectedResult(dayNum, exNum) {
+    const entry = state.daysHistory[dayNum];
+    const rec = entry && entry.exercises ? entry.exercises[exNum] : null;
     if (!rec) return;
 
-    els.resultsTitle.textContent = `Resultados — Exercício ${exNum}`;
+    els.resultsTitle.textContent = `Resultados — Dia ${dayNum}`;
+    els.resultsDetailTitle.textContent = `Dia ${dayNum} · Exercício ${exNum} (${rec.voice})`;
     els.statAccuracy.textContent = `${rec.correctCount}/${rec.trials.length} (${Math.round((rec.correctCount / rec.trials.length) * 100)}%)`;
     els.statFinalSnr.textContent = formatSnr(rec.finalSnr);
     els.statAvgSnr.textContent = formatSnr(rec.avgSnr);
@@ -2242,6 +3589,43 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 </script>
+  <!-- Cerca da quinta fixa no canto inferior esquerdo (fora do cartão branco) -->
+  <aside id="farm-widget" class="farm-widget" aria-label="A tua quinta">
+    <div class="farm-widget-header">
+      <span>A tua quinta</span>
+      <span id="farm-day-badge" class="farm-day-badge">Dia 1 · Sem. 1</span>
+    </div>
+    <div class="farm-scene">
+      <!-- Fundo 2.5D amplo (vista mais de cima, atrás dos animais) -->
+      <svg class="farm-fence-back-svg" viewBox="0 0 300 142" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="24,26 276,26 288,124 12,124" fill="#a8d8a8" stroke="#85b985" stroke-width="1.5" />
+        <line x1="24" y1="16" x2="276" y2="16" stroke="#a47148" stroke-width="3.5" />
+        <line x1="24" y1="24" x2="276" y2="24" stroke="#8f5f3a" stroke-width="3.5" />
+        <rect x="22" y="9" width="6" height="22" rx="1.5" fill="#7f5539" />
+        <rect x="84" y="9" width="6" height="22" rx="1.5" fill="#7f5539" />
+        <rect x="147" y="9" width="6" height="22" rx="1.5" fill="#7f5539" />
+        <rect x="210" y="9" width="6" height="22" rx="1.5" fill="#7f5539" />
+        <rect x="272" y="9" width="6" height="22" rx="1.5" fill="#7f5539" />
+      </svg>
+      <div id="farm-animals-layer" class="farm-animals-layer"></div>
+      <!-- Laterais e frente em perspetiva (à frente dos animais) -->
+      <svg class="farm-fence-svg" viewBox="0 0 300 142" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="24" y1="16" x2="12" y2="108" stroke="#b07d52" stroke-width="4" />
+        <line x1="24" y1="24" x2="12" y2="118" stroke="#96653d" stroke-width="4" />
+        <line x1="276" y1="16" x2="288" y2="108" stroke="#b07d52" stroke-width="4" />
+        <line x1="276" y1="24" x2="288" y2="118" stroke="#96653d" stroke-width="4" />
+        <line x1="12" y1="108" x2="288" y2="108" stroke="#a47148" stroke-width="5" />
+        <line x1="12" y1="118" x2="288" y2="118" stroke="#8f5f3a" stroke-width="5" />
+        <rect x="8" y="99" width="8" height="28" rx="2" fill="#7f5539" />
+        <rect x="63" y="99" width="8" height="28" rx="2" fill="#7f5539" />
+        <rect x="118" y="99" width="8" height="28" rx="2" fill="#7f5539" />
+        <rect x="174" y="99" width="8" height="28" rx="2" fill="#7f5539" />
+        <rect x="229" y="99" width="8" height="28" rx="2" fill="#7f5539" />
+        <rect x="284" y="99" width="8" height="28" rx="2" fill="#7f5539" />
+      </svg>
+    </div>
+    <div id="farm-status-text" class="farm-status-text">Hoje: 0/6 exercícios concluídos</div>
+  </aside>
   <div class="corner-badge">Reabilitação Auditiva 26/27</div>
 </body>
 </html>
